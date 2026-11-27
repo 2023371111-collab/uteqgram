@@ -51,7 +51,9 @@ function createCard(data, pending) {
   cardWrapper.className = 'shared-moment-card mdl-card mdl-shadow--2dp' + (pending ? ' is-pending' : '');
   var cardTitle = document.createElement('div');
   cardTitle.className = 'mdl-card__title';
-  cardTitle.style.backgroundImage = 'url("' + (data.image || '/src/images/sf-boat.jpg') + '")';
+  // Solo se aceptan rutas propias (/src/...) o URLs https; si no, imagen por defecto.
+  var image = /^(\/src\/|https:\/\/)[^"'()\s]+$/.test(data.image || '') ? data.image : '/src/images/sf-boat.jpg';
+  cardTitle.style.backgroundImage = 'url("' + image + '")';
   cardWrapper.appendChild(cardTitle);
   var cardTitleTextElement = document.createElement('h2');
   cardTitleTextElement.className = 'mdl-card__title-text';
