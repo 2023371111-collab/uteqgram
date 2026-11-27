@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UTEQGram: comparte momentos del campus, con o sin conexión.">
+  <title>UTEQGram</title>
+  <link rel="stylesheet" href="/src/vendor/material-icons.css">
+  <link rel="stylesheet" href="/src/vendor/material.indigo-pink.min.css">
+  <link rel="stylesheet" href="/src/css/app.css">
+  <link rel="stylesheet" href="/src/css/feed.css">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/src/images/icons/app-icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#3f51b5">
+  <!-- iPhone / iPad: ícono y modo app al agregar a pantalla de inicio -->
+  <link rel="apple-touch-icon" href="/src/images/icons/app-icon-192x192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="UTEQGram">
+</head>
+
+<body>
+
+  <div id="app">
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header">
+      <header class="mdl-layout__header">
+        <div class="mdl-layout__header-row">
+          <span class="mdl-layout-title">UTEQGram</span>
+          <div class="mdl-layout-spacer"></div>
+          <nav class="mdl-navigation mdl-layout--large-screen-only">
+            <a class="mdl-navigation__link" href="/">Inicio</a>
+            <a class="mdl-navigation__link" href="/help/">Ayuda</a>
+            <div class="drawer-option">
+              <button
+                class="enable-notifications mdl-button mdl-js-button mdl-button--raised mdl-button--colored mdl-color--accent">
+                Habilitar notificaciones
+              </button>
+            </div>
+          </nav>
+        </div>
+      </header>
+      <div class="mdl-layout__drawer">
+        <span class="mdl-layout-title">UTEQGram</span>
+        <nav class="mdl-navigation">
+          <a class="mdl-navigation__link" href="/">Inicio</a>
+          <a class="mdl-navigation__link" href="/help/">Ayuda</a>
+          <div class="drawer-option">
+            <button
+              class="enable-notifications mdl-button mdl-js-button mdl-button--raised mdl-button--colored mdl-color--accent">
+              Habilitar notificaciones
+            </button>
+          </div>
+        </nav>
+      </div>
+      <main class="mdl-layout__content mat-typography">
+        <div id="connection-banner" class="connection-banner" hidden>
+          Sin conexión: estás viendo datos guardados en este dispositivo.
+        </div>
+        <div id="create-post" role="dialog" aria-label="Crear publicación">
+          <form novalidate>
+            <h5 class="mdl-color-text--primary">Nueva publicación</h5>
+            <div class="input-section mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+              <input class="mdl-textfield__input" type="text" id="title" required maxlength="100" autocomplete="off">
+              <label class="mdl-textfield__label" for="title">Título</label>
+            </div>
+            <div class="input-section mdl-textfield mdl-js-textfield mdl-textfield--floating-label"
+              id="manual-location">
+              <input class="mdl-textfield__input" type="text" id="location" required maxlength="150" autocomplete="off">
+              <label class="mdl-textfield__label" for="location">Ubicación</label>
+            </div>
+            <div>
+              <button class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored mdl-color--accent"
+                type="submit" id="post-btn">Publicar</button>
+            </div>
+            <div>
+              <button class="mdl-button mdl-js-button mdl-button--fab" id="close-create-post-modal-btn" type="button"
+                aria-label="Cerrar">
+                <i class="material-icons">close</i>
+              </button>
+            </div>
+          </form>
+        </div>
+        <img src="/src/images/main-image.jpg" alt="Campus universitario" class="main-image" width="900" height="300">
+        <div class="page-content">
+          <h1 class="feed-title text-center mdl-color-text--primary">Comparte tus momentos</h1>
+          <p id="feed-status" class="text-center feed-status" aria-live="polite">Cargando publicaciones…</p>
+          <div id="shared-moments"></div>
+        </div>
+        <div class="floating-button">
+          <button class="mdl-button mdl-js-button mdl-button--fab mdl-button--colored" id="share-image-button"
+            aria-label="Crear publicación">
+            <i class="material-icons">add</i>
+          </button>
+        </div>
+        <div id="confirmation-toast" aria-live="assertive" aria-atomic="true" aria-relevant="text"
+          class="mdl-snackbar mdl-js-snackbar">
+          <div class="mdl-snackbar__text"></div>
+          <button type="button" class="mdl-snackbar__action"></button>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script defer src="/src/js/material.min.js"></script>
+  <script src="/src/js/idb.js"></script>
+  <script src="/src/js/utility.js"></script>
+  <script src="/src/js/app.js"></script>
+  <script src="/src/js/feed.js"></script>
+</body>
+
+</html>

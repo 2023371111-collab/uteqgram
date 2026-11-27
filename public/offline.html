@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTEQGram - Sin conexión</title>
+  <link rel="stylesheet" href="/src/vendor/material-icons.css">
+  <link rel="stylesheet" href="/src/vendor/material.indigo-pink.min.css">
+  <link rel="stylesheet" href="/src/css/app.css">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/src/images/icons/app-icon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#3f51b5">
+</head>
+
+<body>
+
+  <div id="app">
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header">
+      <header class="mdl-layout__header">
+        <div class="mdl-layout__header-row">
+          <span class="mdl-layout-title">UTEQGram</span>
+          <div class="mdl-layout-spacer"></div>
+          <nav class="mdl-navigation mdl-layout--large-screen-only">
+            <a class="mdl-navigation__link" href="/">Inicio</a>
+            <a class="mdl-navigation__link" href="/help/">Ayuda</a>
+          </nav>
+        </div>
+      </header>
+      <div class="mdl-layout__drawer">
+        <span class="mdl-layout-title">UTEQGram</span>
+        <nav class="mdl-navigation">
+          <a class="mdl-navigation__link" href="/">Inicio</a>
+          <a class="mdl-navigation__link" href="/help/">Ayuda</a>
+        </nav>
+      </div>
+      <main class="mdl-layout__content mat-typography">
+        <div class="page-content text-center">
+          <i class="material-icons offline-icon" aria-hidden="true">cloud_off</i>
+          <h1 class="feed-title mdl-color-text--primary">Estás sin conexión</h1>
+          <p>Esta página todavía no se guardó en el dispositivo. Puedes volver a <a href="/">Inicio</a> o
+            <a href="/help/">Ayuda</a>, que sí funcionan sin internet.</p>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script defer src="/src/js/material.min.js"></script>
+</body>
+
+</html>

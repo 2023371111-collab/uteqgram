@@ -1,0 +1,15 @@
+.mdl-button {
+    margin: 10px;
+}
+
+.help-content h2 {
+    font-size: 18px;
+    line-height: 24px;
+    margin: 24px 0 8px;
+}
+
+.help-content p,
+.help-content li {
+    font-size: 15px;
+    line-height: 22px;
+}

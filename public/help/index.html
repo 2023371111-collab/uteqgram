@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ayuda de UTEQGram.">
+  <title>UTEQGram - Ayuda</title>
+  <link rel="stylesheet" href="/src/vendor/material-icons.css">
+  <link rel="stylesheet" href="/src/vendor/material.indigo-pink.min.css">
+  <link rel="stylesheet" href="/src/css/app.css">
+  <link rel="stylesheet" href="/src/css/help.css">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" href="/src/images/icons/app-icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/src/images/icons/app-icon-192x192.png">
+  <meta name="theme-color" content="#3f51b5">
+</head>
+
+<body>
+
+  <div id="app">
+    <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header">
+      <header class="mdl-layout__header">
+        <div class="mdl-layout__header-row">
+          <span class="mdl-layout-title">UTEQGram</span>
+          <div class="mdl-layout-spacer"></div>
+          <nav class="mdl-navigation mdl-layout--large-screen-only">
+            <a class="mdl-navigation__link" href="/">Inicio</a>
+            <a class="mdl-navigation__link" href="/help/">Ayuda</a>
+          </nav>
+        </div>
+      </header>
+      <div class="mdl-layout__drawer">
+        <span class="mdl-layout-title">UTEQGram</span>
+        <nav class="mdl-navigation">
+          <a class="mdl-navigation__link" href="/">Inicio</a>
+          <a class="mdl-navigation__link" href="/help/">Ayuda</a>
+        </nav>
+      </div>
+      <main class="mdl-layout__content mat-typography">
+        <div id="connection-banner" class="connection-banner" hidden>
+          Sin conexión: esta página se abrió desde la caché del dispositivo.
+        </div>
+        <div class="page-content help-content">
+          <h1 class="feed-title text-center mdl-color-text--primary">Ayuda</h1>
+          <h2>Publicar</h2>
+          <p>En Inicio pulsa <i class="material-icons" aria-hidden="true">add</i>, escribe un título y una ubicación
+            y pulsa <strong>Publicar</strong>.</p>
+          <h2>Sin conexión</h2>
+          <p>La aplicación abre aunque no tengas internet y muestra la última copia del feed guardada en el
+            dispositivo. Lo que publiques sin conexión aparece como <em>Pendiente de enviar</em> y se envía solo al
+            volver la red.</p>
+          <h2>Instalar</h2>
+          <p>Android y escritorio (Chrome/Edge): menú del navegador &gt; <strong>Instalar aplicación</strong>.
+            iPhone (Safari): <strong>Compartir &gt; Agregar a inicio</strong>.</p>
+          <h2>Estado de este dispositivo</h2>
+          <ul id="device-status">
+            <li>Conexión: <span id="st-online">—</span></li>
+            <li>Service Worker: <span id="st-sw">—</span></li>
+            <li>Publicaciones guardadas localmente: <span id="st-posts">—</span></li>
+            <li>Pendientes de enviar: <span id="st-pending">—</span></li>
+          </ul>
+          <div class="text-center">
+            <a href="/" class="mdl-button mdl-js-button mdl-button--raised mdl-button--colored">Regresar a Inicio</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script defer src="/src/js/material.min.js"></script>
+  <script src="/src/js/idb.js"></script>
+  <script src="/src/js/utility.js"></script>
+  <script src="/src/js/app.js"></script>
+  <script>
+    (function () {
+      function setText(id, text) { document.getElementById(id).textContent = text; }
+      function refresh() {
+        setText('st-online', navigator.onLine ? 'en línea' : 'sin conexión');
+        setText('st-sw', navigator.serviceWorker && navigator.serviceWorker.controller ? 'activo' : 'no activo');
+        readAllData('posts').then(function (d) { setText('st-posts', d.length); });
+        readAllData('sync-posts').then(function (d) { setText('st-pending', d.length); });
+      }
+      window.addEventListener('online', refresh);
+      window.addEventListener('offline', refresh);
+      refresh();
+    })();
+  </script>
+</body>
+
+</html>
