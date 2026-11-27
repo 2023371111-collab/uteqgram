@@ -1,8 +1,8 @@
 importScripts('/src/js/idb.js');
 importScripts('/src/js/utility.js');
 
-var CACHE_STATIC_NAME = 'static-v16';
-var CACHE_DYNAMIC_NAME = 'dynamic-v16';
+var CACHE_STATIC_NAME = 'static-v17';
+var CACHE_DYNAMIC_NAME = 'dynamic-v17';
 var DYNAMIC_CACHE_LIMIT = 40;
 
 // App Shell: todo lo necesario para que la app abra sin internet.
@@ -39,7 +39,10 @@ self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_STATIC_NAME)
       .then(function (cache) {
-        return cache.addAll(STATIC_FILES);
+        // cache: 'reload' evita copiar versiones viejas de la caché HTTP del navegador.
+        return cache.addAll(STATIC_FILES.map(function (url) {
+          return new Request(url, { cache: 'reload' });
+        }));
       })
       .then(function () {
         return self.skipWaiting();

@@ -101,7 +101,7 @@ test('E3 Datos locales: el feed quedó copiado en IndexedDB', async () => {
 
 test('E4 App Shell guardado en Cache Storage', async () => {
   const keys = await page.evaluate(async () => {
-    const c = await caches.open('static-v16');
+    const c = await caches.open('static-v17');
     return (await c.keys()).length;
   });
   assert.ok(keys >= 20, 'archivos en caché: ' + keys);
